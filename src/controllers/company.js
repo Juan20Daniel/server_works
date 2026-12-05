@@ -5,19 +5,17 @@ const getCompanies = asyncHandler(async (req, res) => {
     const result = await companyServices.get(
         req.validatedQuery
     );
-    console.log(result);
-    res.status(201).json({
+    
+    res.status(200).json({
         message: 'Lista de empresas por creador',
-        nextPage: result.nextPage,
-        limit: result.limit,
-        companies: result.companies,
+        ...result,
     });
 });
 
 const createCompany = asyncHandler(async (req, res) => {
     const company = await companyServices.create(
-        req.user, 
-        req.body, 
+        req.user,
+        req.body,
         req.file
     );
     
@@ -27,7 +25,16 @@ const createCompany = asyncHandler(async (req, res) => {
     });
 });
 
+const updateCompany = asyncHandler(async (req, res) => {
+    
+    res.status(201).json({
+        message: 'Empresa actualizada',
+        body:req.body
+    });
+})
+
 module.exports = {
     createCompany,
-    getCompanies
+    getCompanies,
+    updateCompany
 }

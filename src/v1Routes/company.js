@@ -26,4 +26,12 @@ router.post('/',
     companyController.createCompany
 );
 
+router.patch('/:companyId', 
+    autenticate,
+    authorize([ROLES.USER, ROLES.ADMIN]),
+    uploadImage(UPLOAD_POLICIES.COMPANY_LOGO),
+    validateField(companySchema.updateSchema),
+    companyController.updateCompany
+)
+
 module.exports = router;
